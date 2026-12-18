@@ -20,7 +20,7 @@ const CLAVE_API_DRIVE = "AIzaSyAQBMUEmRNkHiJI3lsyJN0aQWq5bcKjh3c";
 
 const ANIMES = [
   {
-    id: "even the student council has its holes!-s1",
+    id: "even-the-student-council-has-its-holes-s1",
     titulo: "Even The Student Council Has Its Holes!",
     temporada: "Season 1",
     portada: "",
