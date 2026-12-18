@@ -20,9 +20,9 @@ const CLAVE_API_DRIVE = "AIzaSyAQBMUEmRNkHiJI3lsyJN0aQWq5bcKjh3c";
 
 const ANIMES = [
   {
-    id: "black-clover-s2",
-    titulo: "Black Clover",
-    temporada: "Season 2",
+    id: "Even The Student Council Has Its Holes!-s1",
+    titulo: "Even The Student Council Has Its Holes!",
+    temporada: "Season 1",
     portada: "",
     capitulos: [
       {
