@@ -37,7 +37,7 @@ function vistaInicio() {
   const rejilla = el("div", { class: "rejilla-anime" });
   for (const anime of lista) {
     rejilla.append(
-      el("a", { class: "tarjeta", href: "#/anime/" + anime.id },
+      el("a", { class: "tarjeta", href: "#/anime/" + encodeURIComponent(anime.id) },
         portada(anime.portada, anime.titulo, "portada-anime"),
         el("strong", {}, anime.titulo),
         el("span", {}, anime.temporada + " · " + cantidad(anime))
@@ -55,7 +55,7 @@ function vistaInicio() {
 function panelCapitulos(anime, actual) {
   const lista = el("nav", { class: "lista-capitulos" });
   for (const cap of anime.capitulos) {
-    const atributos = { class: "capitulo", href: "#/anime/" + anime.id + "/" + cap.numero };
+    const atributos = { class: "capitulo", href: "#/anime/" + encodeURIComponent(anime.id) + "/" + cap.numero };
     if (cap === actual) atributos["aria-current"] = "page";
     lista.append(
       el("a", atributos,
@@ -306,7 +306,7 @@ function seccionGaleria(anime, cap, calidad) {
 
 // Pantalla 3: capitulo elegido, con los botones 1080p y 4K
 function vistaCapitulo(anime, cap, calidad) {
-  const base = "#/anime/" + anime.id + "/" + cap.numero;
+  const base = "#/anime/" + encodeURIComponent(anime.id) + "/" + cap.numero;
   const boton = (valor, texto) => {
     const atributos = { href: base + "/" + valor };
     if (valor === calidad) atributos["aria-current"] = "true";
@@ -330,7 +330,7 @@ function vistaAnime(anime) {
   const rejilla = el("div", { class: "rejilla-capitulos" });
   for (const cap of anime.capitulos) {
     rejilla.append(
-      el("a", { class: "tarjeta", href: "#/anime/" + anime.id + "/" + cap.numero },
+      el("a", { class: "tarjeta", href: "#/anime/" + encodeURIComponent(anime.id) + "/" + cap.numero },
         portada(cap.portada, String(cap.numero), "portada-capitulo"),
         el("strong", {}, "Episode " + cap.numero)
       )
@@ -347,7 +347,9 @@ function vistaAnime(anime) {
 
 // Decide que pantalla mostrar segun la direccion
 function mostrar() {
-  const [, seccion, id, numero, calidad] = location.hash.split("/");
+  const [, seccion, idCodificado, numero, calidad] = location.hash.split("/");
+  let id = idCodificado;
+  try { id = decodeURIComponent(idCodificado || ""); } catch (e) { /* direccion mal escrita */ }
   const anime = seccion === "anime" && ANIMES.find((a) => a.id === id);
   const cap = anime && anime.capitulos.find((c) => String(c.numero) === numero);
 
